@@ -54,7 +54,7 @@ jobs:
           echo "release_tag=$RELEASE_TAG" >> $GITHUB_OUTPUT
 
       - name: "📄 提前创建GitHub Release"
-        if: ${{ !github.event.inputs.skip_release }}
+        if: ${{ true }}
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ steps.generate_tag.outputs.release_tag }}
@@ -219,7 +219,7 @@ jobs:
           compression-level: 0
 
       - name: "📤 上传大文件到Release"
-        if: ${{ !github.event.inputs.skip_release }}
+        if: ${{ true }}
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ needs.prepare-release.outputs.release_tag }}
@@ -256,7 +256,7 @@ jobs:
     needs: [prepare-release, build-rootfs]
     permissions:
       contents: write
-    if: ${{ !github.event.inputs.skip_release }}
+    if: ${{ true }}
     steps:
       - name: "📝 更新Release信息"
         run: |
