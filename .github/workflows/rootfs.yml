@@ -218,7 +218,16 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
-      - name: "🚀 直接上传小文件到Release"
+      - name: "📤 上传大文件到Release"
+        if: ${{ !github.event.inputs.skip_release }}
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ needs.prepare-release.outputs.release_tag }}
+          files: ${{ steps.build_rootfs.outputs.file_path }}
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}      - name: "🚀 直接上传小文件到Release"
         if: ${{ !github.event.inputs.skip_release && steps.build_rootfs.outputs.file_size_gb < 2 }}
         uses: softprops/action-gh-release@v1
         with:
